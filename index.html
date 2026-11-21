@@ -27,7 +27,7 @@
 :root[data-theme="light"]{--c1:#e14b8a;--c2:#ff7fb4;--bg:#fbf7fb;--card:#ffffff;--line:#ecdfe9;--text:#241f2e;--muted:#6f6880}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;word-break:keep-all;line-break:strict}
 /* 상단 바 (섹션 바로가기 + 테마 토글) — 모두 오른쪽 정렬 */
 .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;max-width:1120px;width:100%;margin:0 auto;padding:16px 6vw 0}
 .navlinks{display:flex;flex-wrap:wrap;gap:8px}
@@ -101,8 +101,12 @@ h1 .grad{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-backgroun
 .section .desc{font-family:'Jua','Noto Sans KR',sans-serif;color:var(--muted);margin:0 0 28px;font-size:clamp(16px,1.6vw,19px);line-height:1.85}
 /* 관심 분야 원 */
 .interest-circles{display:flex;flex-wrap:wrap;gap:18px}
-.interest-circle{display:flex;align-items:center;justify-content:center;text-align:center;width:120px;height:120px;border-radius:50%;padding:10px;background:linear-gradient(145deg,var(--c1),var(--c2));color:#fff;font-family:'Jua','Noto Sans KR',sans-serif;font-size:16px;font-weight:400;box-shadow:0 14px 30px -16px #ff5fa288;transition:transform .15s}
-.interest-circle:hover{transform:translateY(-4px) scale(1.04)}
+.interest-circle{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;width:130px;height:130px;border-radius:50%;padding:12px;background:linear-gradient(145deg,var(--c1),var(--c2));color:#fff;font-family:'Jua','Noto Sans KR',sans-serif;box-shadow:0 14px 30px -16px #ff5fa288;transition:transform .15s;cursor:default}
+.interest-circle:hover,.interest-circle:focus-within{transform:translateY(-4px) scale(1.04)}
+.interest-circle .ic-word{font-size:16px;transition:opacity .2s}
+.interest-circle .ic-def{position:absolute;left:10px;right:10px;font-size:12.5px;line-height:1.5;opacity:0;transition:opacity .2s}
+.interest-circle:hover .ic-word,.interest-circle:focus-within .ic-word{opacity:0}
+.interest-circle:hover .ic-def,.interest-circle:focus-within .ic-def{opacity:1}
 /* 세로로 긴 둥근 카드 (소개 / 가치관) — 가운데 정렬 */
 .tall-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .tall-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:300px;padding:28px;border-radius:28px;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 44px -28px #7a5cf066}
@@ -122,6 +126,9 @@ h1 .grad{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-backgroun
 .strength-card .ic{font-size:40px;margin:0}
 .strength-card .s-title{font-family:'Jua','Noto Sans KR',sans-serif;font-size:clamp(26px,3vw,34px);font-weight:400;margin:0}
 .strength-card .s-def{font-family:'Jua','Noto Sans KR',sans-serif;font-size:14px;color:var(--muted);margin:0}
+/* 강점 상세: 호버/포커스 시에만 표시 */
+.strength-card .s-detail{font-family:'Jua','Noto Sans KR',sans-serif;font-size:14px;color:var(--text);line-height:1.8;max-height:0;opacity:0;overflow:hidden;margin:0;transition:max-height .35s ease,opacity .3s ease,margin .3s ease}
+.strength-card:hover .s-detail,.strength-card:focus-within .s-detail{max-height:300px;opacity:1;margin:14px 0 0}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tags span{padding:8px 16px;border-radius:999px;background:linear-gradient(90deg,#f0ebff,#ffe9f4);color:#6a4bd1;font-weight:700;font-size:14px;border:1px solid var(--line)}
 .timeline{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line);margin-left:8px;padding-left:24px}
@@ -207,7 +214,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding-top:16px;bord
   <div class="badge"><i></i><span>국민대학교 경영정보학부</span></div>
   <section class="hero">
     <div class="left reveal">
-      <p class="name"><span class="name-ko">김예찬</span><span class="name-en">Kim ye Chan</span></p>
+      <p class="name"><span class="name-ko">김예찬</span><span class="name-en">Kim Ye Chan</span></p>
       <h1><span>믿음과 책임감으로,</span><span class="grad">팀의 신뢰를 쌓습니다.</span></h1>
       <p>안녕하세요, 국민대학교 경영정보학부 <strong class="hl-name">김예찬</strong>입니다. 맡은 일은 크고 작음을 따지지 않고 최선을 다해 해내려 합니다. 주변을 챙기고 배려하는 태도로, 함께하는 사람들에게 믿음을 주는 사람이 되고 싶습니다.</p>
       <p class="reader">이 페이지를 읽을 사람 · <span>경영정보학부 가족들, 교수님 그리고 나를 알고 싶은 당신</span></p>
@@ -233,6 +240,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding-top:16px;bord
         <p class="card-desc">“맡은 일은 최선을 다해 해내자.” 역할의 크고 작음보다, 그 일을 대하는 책임감과 성실함이 더 중요하다고 믿습니다. 작은 일이라도 끝까지 책임지는 태도가 결국 신뢰를 만든다고 생각합니다.</p>
         <span class="card-hint">(클릭하거나 올려두면 설명이 보여요)</span>
       </article>
+      <article class="tall-card reveal-card" id="goal" tabindex="0">
+        <h2>나의 목표</h2>
+        <p class="card-desc">저는 어울릴 수 없다고 생각했던 경영과 IT를 누구보다 더 조화롭게 연결하여, 아름다운 선율이 되어 연주되는 것을 보여주는 경영인이 되고 싶습니다.</p>
+        <span class="card-hint">(클릭하거나 올려두면 설명이 보여요)</span>
+      </article>
     </div>
   </section>
 
@@ -240,9 +252,24 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding-top:16px;bord
     <h2>나의 강점</h2>
     <p class="desc">믿음, 책임감, 그리고 사람을 대하는 태도에서 저를 설명하는 세 가지입니다.</p>
     <div class="grid">
-      <div class="item strength-card"><span class="ic">🤝</span><h3 class="s-title">신뢰</h3><p class="s-def">맡은 일로 믿음에 보답하는 마음</p></div>
-      <div class="item strength-card"><span class="ic">🧭</span><h3 class="s-title">리더십</h3><p class="s-def">책임을 먼저 실천하는 자세</p></div>
-      <div class="item strength-card"><span class="ic">💬</span><h3 class="s-title">소통과 배려</h3><p class="s-def">먼저 다가가고 사과할 줄 아는 태도</p></div>
+      <div class="item strength-card" tabindex="0">
+        <span class="ic">🤝</span>
+        <h3 class="s-title">신뢰</h3>
+        <p class="s-def">맡은 일로 믿음에 보답하는 마음</p>
+        <p class="s-detail">시간 약속이 신뢰의 시작이라고 생각합니다. 시간 약속을 가장 중요하게 생각하고 이런 사소한 부분부터 챙기며 대인관계에서 강력한 신뢰를 쌓아가기 위해서 노력합니다.</p>
+      </div>
+      <div class="item strength-card" tabindex="0">
+        <span class="ic">🧭</span>
+        <h3 class="s-title">리더십</h3>
+        <p class="s-def">책임을 먼저 실천하는 자세</p>
+        <p class="s-detail">고등학교 시절부터 동아리 부장 등을 맡아가며 동아리 부원들을 통솔하였고, 대학교에 입학한 후에는 학회에서 기장을 맡으며 동기들을 챙기기 위해서 노력했습니다.</p>
+      </div>
+      <div class="item strength-card" tabindex="0">
+        <span class="ic">💬</span>
+        <h3 class="s-title">소통과 배려</h3>
+        <p class="s-def">먼저 다가가고 사과할 줄 아는 태도</p>
+        <p class="s-detail">조직의 불화와 붕괴는 소통의 단절에서부터 시작됩니다. 조직에 소속되어 있는 구성원 한 명 한 명이 소외감을 느끼지 않도록 섬세하게 챙기고 배려하여 소통하기 위해서 노력합니다.</p>
+      </div>
     </div>
   </section>
 
@@ -267,11 +294,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding-top:16px;bord
     <h2>관심 분야</h2>
     <p class="desc">요즘 관심 있게 보고 있는 분야들입니다.</p>
     <div class="interest-circles">
-      <div class="interest-circle">데이터 분석</div>
-      <div class="interest-circle">경영 전략</div>
-      <div class="interest-circle">마케팅</div>
-      <div class="interest-circle">서비스 기획</div>
-      <div class="interest-circle">리더십</div>
+      <div class="interest-circle" tabindex="0"><span class="ic-word">데이터 분석</span><span class="ic-def">데이터로 근거를 찾는 일</span></div>
+      <div class="interest-circle" tabindex="0"><span class="ic-word">경영 전략</span><span class="ic-def">조직이 나아갈 방향 설계</span></div>
+      <div class="interest-circle" tabindex="0"><span class="ic-word">마케팅</span><span class="ic-def">가치를 전하고 알리는 일</span></div>
+      <div class="interest-circle" tabindex="0"><span class="ic-word">서비스 기획</span><span class="ic-def">필요를 서비스로 만드는 일</span></div>
+      <div class="interest-circle" tabindex="0"><span class="ic-word">리더십</span><span class="ic-def">사람을 모아 함께 이끄는 힘</span></div>
     </div>
   </section>
 
@@ -351,10 +378,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding-top:16px;bord
   <line x1="50" y1="48" x2="50" y2="70" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/>
   <!-- 머리 -->
   <circle cx="50" cy="40" r="7" fill="var(--text)"/>
-  <!-- 팔 (역기와 함께 오르내림) -->
+  <!-- 팔 (역기와 함께 오르내림) — 자연스러운 오버헤드 자세 -->
   <g class="arm">
-    <line x1="50" y1="50" x2="35" y2="38" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/>
-    <line x1="50" y1="50" x2="65" y2="38" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/>
+    <polyline points="46,52 42,43 39,36" fill="none" stroke="var(--text)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="54,52 58,43 61,36" fill="none" stroke="var(--text)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <!-- 역기 바 -->
   <g class="bar">
